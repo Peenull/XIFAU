@@ -1,0 +1,41 @@
+{
+  "name": "next-source",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "emulators:start": "npx kill-port 4000 8080 9000 9099 9199 && npx firebase emulators:start"
+  },
+  "dependencies": {
+    "cloudinary": "^2.7.0",
+    "firebase": "^12.1.0",
+    "firebase-admin": "^13.4.0",
+    "framer-motion": "^12.23.12",
+    "idb": "^8.0.3",
+    "mermaid": "^11.12.0",
+    "next": "15.4.1",
+    "next-cloudinary": "^6.16.0",
+    "next-themes": "^0.4.6",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-feather": "^2.0.10",
+    "react-firebase-hooks": "^5.1.1",
+    "react-icon": "^1.0.0",
+    "react-icons": "^5.5.0",
+    "react-masonry-css": "^1.0.16",
+    "react-plock": "^3.5.1",
+    "uuid": "^11.1.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "@types/react": "19.1.13",
+    "eslint": "^9",
+    "eslint-config-next": "15.4.1",
+    "kill-port": "^2.0.1",
+    "tailwindcss": "^4"
+  }
+}
