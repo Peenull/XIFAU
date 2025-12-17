@@ -18,10 +18,11 @@ const BusinessProductsMapper = ({
   categories,
   range,
   fetching,
+  setStop,
+  stop,
 }) => {
   const observingRef = useRef(null);
   const [loading, setLoading] = useState(false);
-  const [stop, setStop] = useState({});
 
   const loadMore = async () => {
     if (stop[category] || loading) return;

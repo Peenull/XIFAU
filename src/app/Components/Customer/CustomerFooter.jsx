@@ -7,6 +7,7 @@ import { Loader, Mail, Phone, PhoneCall } from "react-feather";
 import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa";
 import { profWord } from "@/app/functions/ProfWord";
+import ShareSite from "../General/ShareSite";
 
 export default function CustomerFooter() {
   const { currentBusinessData } = useContext(BusinessDataStates);
@@ -26,7 +27,7 @@ export default function CustomerFooter() {
           <h3 className="text-xl font-bold text-foreground dark:text-background mb-4">
             {profWord(currentBusinessData.businessName, "all")}
           </h3>
-          <p className="text-secondary dark:text-gray-400 mb-2">
+          <p className="text-secondary dark:text-gray-400 mb-1">
             {currentBusinessData.description}
           </p>
           <div className="space-y-2">
@@ -70,6 +71,8 @@ export default function CustomerFooter() {
             </a>
           )}
         </div>
+
+        <ShareSite business={currentBusinessData} bright />
       </div>
 
       <div className="max-w-6xl mx-auto text-center text-secondary dark:text-gray-500 text-sm">

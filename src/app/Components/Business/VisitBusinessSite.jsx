@@ -3,7 +3,7 @@ import Link from "next/link";
 function VisitBusinessSite({ businessName }) {
   return (
     <Link
-      className="flex items-center justify-center gap-2 border bg-neutral-800/50 hover:bg-gray-700/80  py-1 px-4 rounded-full font-bold text-sm  transition-colors whitespace-nowrap w-full"
+      className="flex items-center justify-center gap-2 border bg-neutral-800/50 hover:bg-gray-700/80 active:bg-gray-700 py-1 px-4 rounded-full font-bold text-sm  transition-colors whitespace-nowrap w-full"
       href={`/${businessName}`}
       title="Visit business site."
     >

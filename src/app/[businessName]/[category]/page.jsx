@@ -6,7 +6,7 @@ import CustomerFooter from "@/app/Components/Customer/CustomerFooter";
 import BottomNavBar from "@/app/Components/Customer/BottomNavBar";
 
 export default async function Category({ params }) {
-  const { businessName, category } = params;
+  const { businessName, category } = await params;
   const initialProducts = await fetchProducts(businessName, category, null, 15);
 
   return (

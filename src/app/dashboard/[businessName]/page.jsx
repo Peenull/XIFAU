@@ -22,6 +22,7 @@ import BusinessProductSkeletons from "@/app/Components/Skeleton/BusinessProductS
 import Link from "next/link";
 import VisitDashboard from "@/app/Components/Business/VisitDashboard";
 import MainMetaDataProvider from "@/app/Components/Customer/MainMetaDataProvider";
+import { waitMe } from "@/app/Components/General/WaitMe";
 const initialState = {
   showAddProductForm: false,
   isAddingCategory: false,
@@ -56,7 +57,7 @@ function dashboardReducer(state, action) {
   }
 }
 
-const range = 15;
+const range = 10;
 
 export default function DashboardPage() {
   const [user, loading] = useAuthState(auth);
@@ -70,10 +71,11 @@ export default function DashboardPage() {
   } = dashboardState;
 
   const [business, setBusiness] = useState(null);
-  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [category, setCategory] = useState("all");
   const [products, setProducts] = useState({});
   const [loadingProducts, setLoadingProducts] = useState(false);
   const [fetching, setFetching] = useState(false);
+  const [stop, setStop] = useState({});
 
   const { notify } = useContext(States);
   const router = useRouter();
@@ -83,7 +85,7 @@ export default function DashboardPage() {
 
   useEffect(() => {
     dispatch({ type: "CLOSE_MODAL" });
-    if (!user || !business || !selectedCategory) return;
+    if (!user || !business || !category || stop[category]) return;
 
     if (user.uid !== business.ownerId) {
       notify("You are not authorized for this page", false, 2000);
@@ -91,23 +93,25 @@ export default function DashboardPage() {
       return;
     }
 
-    if (products[selectedCategory] && products[selectedCategory].length > 0) {
+    if (products[category] && products[category].length > 0) {
       return;
     }
 
     setLoadingProducts(true);
-    fetchDashboardProducts(business.businessName, selectedCategory, null, range)
-      .then((fetched) => {
-        setProducts((prev) => ({ ...prev, ["all"]: fetched }));
-        fetched.map((product) => {
+    fetchDashboardProducts(business.businessName, category, null, range)
+      .then((fetchedProducts) => {
+        setProducts((prev) => ({ ...prev, ["all"]: fetchedProducts }));
+        fetchedProducts.map((product) => {
           setProducts((prev) => ({
             ...prev,
             [product.category]: [...(prev[product.category] || []), product],
           }));
+          if (fetchedProducts.length < range)
+            setStop((prev) => ({ ...prev, [category]: true }));
         });
       })
       .finally(() => setLoadingProducts(false));
-  }, [user, business, selectedCategory]);
+  }, [user, business, category]);
 
   // Handle business data
   useEffect(() => {
@@ -115,25 +119,31 @@ export default function DashboardPage() {
     const businessReference = doc(db, `businesses/${businessName}`);
     const unsubscribe = onSnapshot(businessReference, (snapshot) => {
       setBusiness({ id: snapshot.id, ...snapshot.data() });
+      return;
     });
     return () => unsubscribe();
   }, [user]);
 
-  const handleProductAdded = async (newId, category) => {
+  const handleProductAdded = async (newId, product) => {
     setFetching(true);
-    const newProduct = await fetchProduct(businessName, newId);
-    if (newProduct) {
+    window.scrollTo({ top: 0 });
+    await waitMe(50);
+
+    if (product && newId) {
+      const category = product.category;
+      product.id = newId;
       setProducts((prev) => ({
         ...prev,
-        [category]: [newProduct, ...(prev[category] || [])],
+        [category]: [product, ...(prev[category] || [])],
       }));
       if (category !== "all") {
         setProducts((prev) => ({
           ...prev,
-          ["all"]: [newProduct, ...(prev["all"] || [])],
+          ["all"]: [product, ...(prev["all"] || [])],
         }));
       }
     } else {
+      setFetching(false);
     }
     dispatch({ type: "CLOSE_MODAL" });
     setFetching(false);
@@ -171,7 +181,7 @@ export default function DashboardPage() {
   };
 
   const changeCurrentCategory = (newCategory) => {
-    setSelectedCategory(newCategory);
+    setCategory(newCategory);
     localStorage.setItem(`${businessName}sc`, newCategory);
   };
 
@@ -186,8 +196,8 @@ export default function DashboardPage() {
         <div className="hidden md:block">
           <BusinessSidebar
             business={business}
-            setSelectedCategory={setSelectedCategory}
-            selectedCategory={selectedCategory}
+            setCategory={setCategory}
+            category={category}
             dispatch={dispatch}
           />
         </div>
@@ -221,7 +231,7 @@ export default function DashboardPage() {
               <div className="flex items-center justify-between mb-4 sticky top-0 z-10 bg-black backdrop-blur-sm border-b py-2 border-b-neutral-800 gap-2 md:hidden">
                 <CategoriesMapper
                   categories={business.categories}
-                  currentCategory={selectedCategory}
+                  currentCategory={category}
                   changeCurrentCategory={changeCurrentCategory}
                 />
                 <button
@@ -236,9 +246,9 @@ export default function DashboardPage() {
                 <BusinessProductSkeletons range={range} />
               ) : (
                 <BusinessProductsMapper
-                  products={products[selectedCategory] || []}
+                  products={products[category] || []}
                   setProducts={setProducts}
-                  category={selectedCategory}
+                  category={category}
                   businessName={businessName}
                   notify={notify}
                   onProductDeleted={handleProductDeleted}
@@ -247,6 +257,8 @@ export default function DashboardPage() {
                   handleEdit={handleEditProduct}
                   range={range}
                   fetching={fetching}
+                  stop={stop}
+                  setStop={setStop}
                 />
               )}
 
@@ -276,7 +288,7 @@ export default function DashboardPage() {
                 product={selectedProduct}
                 onClose={() => dispatch({ type: "CLOSE_MODAL" })}
                 notify={notify}
-                category={selectedCategory}
+                category={category}
                 handleEdit={handleEditProduct}
                 onProductDeleted={handleProductDeleted}
                 businessName={businessName}

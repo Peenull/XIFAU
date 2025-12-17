@@ -1,11 +1,13 @@
 import Footer from "@/app/Components/General/Footer";
 import Header from "@/app/Components/General/Header";
 import Link from "next/link";
+import CheckOwner from "./Components/Dashboard/CheckOwner";
 
 export default function Home() {
   return (
     <>
       <Header />
+      <CheckOwner />
       <main className="min-h-screen font-sans">
         {/* Hero Section */}
         <section className="flex flex-col md:flex-row items-center justify-between pt-20 pb-16 px-6 md:px-12 gap-10 bg-gradient-to-b from-neutral-900 to-neutral-950">
@@ -16,9 +18,8 @@ export default function Home() {
               Sell Your Vision.
             </h1>
             <p className="mt-4 text-lg sm:text-xl max-w-xl text-neutral-400">
-              A dedicated platform for local designers and business owners in
-              Cameroon to display their products and connect with customers
-              effortlessly.
+              A dedicated platform for local designers and business owners to
+              display their products and connect with customers effortlessly.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 mt-6 justify-center md:justify-start">
               <Link

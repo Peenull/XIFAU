@@ -23,7 +23,6 @@ export async function fetchProduct(businessName, productId) {
       ...data,
     };
 
-    // Convert Firestore Timestamp to ISO string if present
     if (product.createdAt?.toDate) {
       product.createdAt = product.createdAt.toDate().toISOString();
     }
@@ -33,15 +32,4 @@ export async function fetchProduct(businessName, productId) {
     console.error("Error fetching product:", error);
     return null;
   }
-}
-
-// In-memory cache for one request lifecycle
-const productCache = new Map();
-
-export async function fetchProductCached(businessName, productId) {
-  const key = `${businessName}-${productId}`;
-  if (!productCache.has(key)) {
-    productCache.set(key, fetchProduct(businessName, productId));
-  }
-  return productCache.get(key);
 }

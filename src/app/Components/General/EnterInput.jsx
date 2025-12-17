@@ -143,7 +143,7 @@ const EnterInput = ({
           </div>
         </label>
 
-        <div className="flex gap-2">
+        <div className="flex flex-col gap-2">
           <select
             value={dial}
             onChange={(e) => handleDialChange(e.target.value)}

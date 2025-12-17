@@ -6,6 +6,7 @@ import { profWord } from "../../functions/ProfWord";
 import { Grid, Save } from "react-feather";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "../../../../lib/firebase";
+import { FaDotCircle } from "react-icons/fa";
 
 export default function CustomerSidebar({ exactLocation, currentCategory }) {
   const [user, loading] = useAuthState(auth);
@@ -29,31 +30,29 @@ export default function CustomerSidebar({ exactLocation, currentCategory }) {
       >
         {profWord(currentBusinessData?.businessName, "all")}
       </Link>
-      <nav>
+      <nav className="border-b">
         <h2 className="text-lg font-semibold mb-2">Categories</h2>
         <ul className="space-y-2">
-          <li>
-            <Link
-              href={`/${currentBusinessData?.businessName}`}
-              className={`flex items-center p-2 rounded-lg gap-2 ${
-                exactLocation == currentBusinessData?.businessName
+          <li
+            className={`flex items-center p-2 rounded-lg gap-2 ${
+              exactLocation == currentBusinessData?.businessName
+                ? "bg-gray-700"
+                : "hover:bg-gray-800"
+            }`}
+          >
+            <Link href={`/${currentBusinessData?.businessName}`}>All</Link>
+          </li>
+          {currentBusinessData?.categories?.map((category) => (
+            <li
+              className={` p-2 rounded-lg items-center gap-1 flex ${
+                currentCategory === category
                   ? "bg-gray-700"
                   : "hover:bg-gray-800"
               }`}
+              key={category}
             >
-              All
-            </Link>
-          </li>
-          {currentBusinessData?.categories?.map((category) => (
-            <li key={category}>
-              <Link
-                href={`/${currentBusinessData?.businessName}/${category}`}
-                className={`block p-2 rounded-lg ${
-                  currentCategory === category
-                    ? "bg-gray-700"
-                    : "hover:bg-gray-800"
-                }`}
-              >
+              <FaDotCircle />
+              <Link href={`/${currentBusinessData?.businessName}/${category}`}>
                 {profWord(category)}
               </Link>
             </li>

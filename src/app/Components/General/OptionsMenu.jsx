@@ -37,7 +37,13 @@ export default function OptionsMenu({ product, options }) {
   const renderOption = (option) => {
     switch (option) {
       case "share":
-        return <ShareProduct product={product} popup />;
+        return (
+          <ShareProduct
+            product={product}
+            businessName={product.businessName}
+            popup
+          />
+        );
       case "save":
         return <SaveProduct product={product} popup />;
     }

@@ -10,21 +10,17 @@ export default function BusinessLayout({ children }) {
 
   const exactLocation = usePathname().slice(usePathname().lastIndexOf("/") + 1);
 
-  const isDashBoard = exactLocation == "dashboard";
-
   return (
     <BusinessDataProvider businessName={businessName}>
-      {!isDashBoard && (
-        <div className="hidden md:block">
-          <CustomerSidebar
-            currentCategory={currentCategory}
-            businessName={businessName}
-            exactLocation={exactLocation}
-          />
-        </div>
-      )}
+      <div className="hidden md:block">
+        <CustomerSidebar
+          currentCategory={currentCategory}
+          businessName={businessName}
+          exactLocation={exactLocation}
+        />
+      </div>
 
-      <main className={` ${!isDashBoard && "md:ml-62"}`}>{children}</main>
+      <main className={` ${"md:ml-62"}`}>{children}</main>
     </BusinessDataProvider>
   );
 }

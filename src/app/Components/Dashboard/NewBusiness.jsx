@@ -2,7 +2,6 @@
 import React, { useState, useContext } from "react";
 import { useRouter } from "next/navigation";
 import { auth, storage } from "../../../../lib/firebase";
-import { serverTimestamp } from "firebase/firestore";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { States } from "../General/Director";
 import EnterInput from "../General/EnterInput";
@@ -80,7 +79,7 @@ export default function NewBusinesses({
         description,
         logoURL,
         logoPath,
-        createdAt: serverTimestamp(),
+        createdAt: Date.now(),
         categories: [],
         businessMotto,
       };
@@ -120,8 +119,8 @@ export default function NewBusinesses({
 
   return (
     <div>
-      <div className=" w-full h-full flex flex-col items-center justify-center bg-background text-foreground">
-        <div className="flex flex-col items-center justify-center md:border border-light dark:border-dark rounded-xl w-full p-1 sm:p-8 bg-light dark:bg-dark shadow-xl">
+      <div className=" w-full h-full flex flex-col items-center justify-center bg-background text-foreground md:p-48">
+        <div className="flex flex-col items-center justify-center border-dark rounded-xl w-full p-1 sm:p-8bg-dark shadow-xl">
           <h1 className="text-3xl font-bold mb-4 text-center">
             Create Business
           </h1>

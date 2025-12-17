@@ -9,12 +9,34 @@ import { Circle } from "react-feather";
 
 export default function ViewProduct({ product, category, businessName }) {
   if (!product) {
-    // Handle case where product is not found
     return (
       <>
-        <div className="min-h-screen flex items-center justify-center text-xl transition-colors duration-300">
-          Product not found.
+        <div className="min-h-screen flex flex-col gap-1 items-center justify-center text-xl transition-colors duration-300">
+          <p>Product not found</p>
+          <p className="text-sm text-neutral-500">
+            Please Confirm that you have the correct URL{" "}
+          </p>
+          <div className="flex flex-col gap-1 items-center min-w-20">
+            {businessName && (
+              <Link
+                className="px-10 py-1 my-1 rounded-full font-bold text-sm transition-colors duration-300  bg-[#3182CE] text-white w-full text-center"
+                href={`/${businessName}`}
+              >
+                {profWord(businessName, "all")}
+              </Link>
+            )}
+            {category && (
+              <Link
+                className="px-10 py-1 my-1 rounded-full font-bold text-sm transition-colors duration-300  bg-[#3182CE] text-white w-full text-center"
+                href={`/${businessName}/${category}`}
+              >
+                {profWord(category)}
+              </Link>
+            )}
+          </div>
         </div>
+        <CustomerFooter />
+        <BottomNavBar />
       </>
     );
   }
@@ -22,21 +44,14 @@ export default function ViewProduct({ product, category, businessName }) {
   return (
     <>
       <div className="min-h-screen flex flex-col lg:flex-row p-1 sm:p-8 gap-6 bg-background transition-colors duration-300">
-        {/* Image Section */}
         <div className="lg:w-1/2 flex items-center justify-center bg-background rounded-lg shadow-lg overflow-hidden p-2 transition-colors duration-300">
-          <a
-            href={product?.imageURL}
-            className="w-full h-full flex items-center justify-center"
-          >
-            <img
-              src={product?.imageURL}
-              alt={product?.name}
-              className="max-w-full max-h-full object-contain rounded-lg"
-            />
-          </a>
+          <img
+            src={product?.imageURL}
+            alt={"Image"}
+            className="max-w-full max-h-full object-contain rounded-lg"
+          />
         </div>
 
-        {/* Details Section */}
         <section className="lg:w-1/2 flex flex-col space-y-6 bg-background rounded-lg shadow-lg p-2 transition-colors duration-300">
           <div className="flex flex-col gap-2">
             {product.name && (
@@ -84,7 +99,7 @@ export default function ViewProduct({ product, category, businessName }) {
               <ShareProduct product={product} businessName={businessName} />
             </div>
 
-            <ContactCard name />
+            <ContactCard name product={product} businessName={businessName} />
           </div>
         </section>
       </div>

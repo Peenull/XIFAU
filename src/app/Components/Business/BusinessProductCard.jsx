@@ -21,8 +21,10 @@ export default function BusinessProductCard({
       >
         <div className="w-full h-52 bg-neutral-800 flex items-center justify-center overflow-hidden">
           <img
+            height={200}
+            width={200}
             src={product.imageURL}
-            alt={product.name || "Image not Loaded"}
+            alt={product.name || "Image"}
             className="w-full h-full object-cover"
           />
         </div>

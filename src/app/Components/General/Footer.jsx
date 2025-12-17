@@ -11,21 +11,21 @@ function Footer() {
           <Link href="/" className="inline-block">
             <div className="inline-flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center shadow-md">
-                <span className="text-white font-bold">X</span>
+                <span className="text-white font-bold">IXI</span>
               </div>
               <div>
                 <h3 className="text-lg font-bold text-white leading-none">
                   XIFAU
                 </h3>
                 <p className="text-sm text-neutral-400">
-                  Cameroonian design marketplace
+                  Showcase Your Craft. Sell Your Vision.
                 </p>
               </div>
             </div>
           </Link>
           <p className="mt-4 text-sm text-neutral-400 max-w-md">
-            Discover unique products from local creators. Easy to use, made for
-            Cameroon.
+            A dedicated platform for local designers and business owners to
+            display their products and connect with customers effortlessly.
           </p>
         </div>
 

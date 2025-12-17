@@ -4,12 +4,7 @@ import VisitBusinessSite from "./VisitBusinessSite";
 import ShareSite from "../General/ShareSite";
 import VisitDashboard from "./VisitDashboard";
 
-function BusinessSidebar({
-  selectedCategory,
-  setSelectedCategory,
-  business,
-  dispatch,
-}) {
+function BusinessSidebar({ category, setCategory, business, dispatch }) {
   return (
     <aside className="fixed top-0 left-0 z-40 w-64 h-screen bg-gradient-to-b from-black via-neutral-900 to-neutral-800 text-white p-4 flex flex-col border-r border-gray-700">
       <div className="flex flex-col h-full overflow-y-auto w-full">
@@ -17,6 +12,7 @@ function BusinessSidebar({
         <div className="flex flex-col items-center mb-6 gap-3">
           {business?.logoURL && (
             <img
+              loading="lazy"
               src={business?.logoURL}
               alt={`${business?.businessName} logo`}
               className="w-16 h-16 rounded-full object-cover border shadow-md"
@@ -41,9 +37,9 @@ function BusinessSidebar({
         <ul className="space-y-2">
           <li>
             <p
-              onClick={() => setSelectedCategory("all")}
+              onClick={() => setCategory("all")}
               className={`cursor-pointer p-2 rounded-lg ${
-                selectedCategory === "all"
+                category === "all"
                   ? "bg-gray-700 font-semibold"
                   : "hover:bg-gray-800"
               }`}
@@ -51,17 +47,17 @@ function BusinessSidebar({
               All
             </p>
           </li>
-          {business?.categories?.map((category) => (
-            <li key={category}>
+          {business?.categories?.map((selectCategory) => (
+            <li key={selectCategory}>
               <p
-                onClick={() => setSelectedCategory(category)}
+                onClick={() => setCategory(selectCategory)}
                 className={`cursor-pointer p-2 rounded-lg ${
-                  selectedCategory === category
+                  category === selectCategory
                     ? "bg-gray-700 font-semibold"
                     : "hover:bg-gray-800"
                 }`}
               >
-                {profWord(category)}
+                {profWord(selectCategory)}
               </p>
             </li>
           ))}

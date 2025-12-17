@@ -4,11 +4,13 @@ import { States } from "../General/Director";
 import ImageUploader from "../General/ImageUploader";
 import EnterInput from "../General/EnterInput";
 import { db } from "../../../../lib/firebase";
-import { addDoc, collection, serverTimestamp } from "firebase/firestore";
+import { addDoc, collection } from "firebase/firestore";
 import ProductHeader from "./ProductHeader";
 import { addImage } from "@/app/functions/AddImage";
 import ChoseCategory from "./ChoseCategory";
 import editBusinessData from "@/app/functions/EditBusinessData";
+import { UnProfWord } from "@/app/functions/UnProfWord";
+import { profWord } from "@/app/functions/ProfWord";
 
 export default function AddProductForm({ onClose, onProductAdded, business }) {
   const [name, setName] = useState("");
@@ -44,30 +46,32 @@ export default function AddProductForm({ onClose, onProductAdded, business }) {
         `businesses/${business.businessName}/products`
       );
 
-      const docRef = await addDoc(categoryRef, {
+      const validCategory = UnProfWord(chosenCategory);
+      const product = {
         name,
         price,
         description: descriptionArray,
         imageURL,
         imagePath,
-        category: chosenCategory,
-        createdAt: serverTimestamp(),
-      });
+        category: validCategory,
+        createdAt: Date.now(),
+      };
+      const docRef = await addDoc(categoryRef, product);
 
-      if (!categories.includes(chosenCategory) && chosenCategory !== "all") {
-        editBusinessData(
-          { categories: [...categories, chosenCategory] },
+      if (!categories.includes(validCategory) && validCategory !== "all") {
+        await editBusinessData(
+          { categories: [...categories, validCategory] },
           "update",
           business.businessName
         );
       }
 
       if (typeof onProductAdded === "function") {
-        onProductAdded(docRef.id, chosenCategory);
+        onProductAdded(docRef.id, product);
       }
 
       onClose();
-      notify(`Product Added to ${chosenCategory}.`, true, 3000);
+      notify(`Product Added to ${profWord(validCategory, "all")}.`, true, 3000);
     } catch (error) {
       notify(`Error: ${error.message}`, false, 6000);
     } finally {

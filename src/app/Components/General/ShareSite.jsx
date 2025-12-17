@@ -41,9 +41,9 @@ export default function ShareSite({ business, bright = false }) {
       <button
         title="Share this site with friends."
         onClick={shareSite}
-        className="bg-blue-700 flex items-center justify-center py-2 px-4 rounded-full cursor-pointer "
+        className="bg-blue-600 flex items-center justify-center py-2 px-4 rounded-full cursor-pointer  gap-2 font-bold hover:bg-blue-500 active:bg-blue-700"
       >
-        <Share2 /> Share Site
+        <Share2 size={16} /> Share Website
       </button>
     );
   }

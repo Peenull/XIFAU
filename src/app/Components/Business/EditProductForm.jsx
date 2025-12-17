@@ -3,16 +3,8 @@ import { useContext, useState } from "react";
 import { States } from "../General/Director";
 import ImageUploader from "../General/ImageUploader";
 import EnterInput from "../General/EnterInput";
-import {
-  deleteObject,
-  getDownloadURL,
-  ref,
-  uploadBytesResumable,
-} from "firebase/storage";
-import { storage, auth, db } from "../../../../lib/firebase";
+import { db } from "../../../../lib/firebase";
 import { doc, updateDoc } from "firebase/firestore";
-import { profWord } from "@/app/functions/ProfWord";
-import { ArrowLeft, X } from "react-feather";
 import ProductHeader from "./ProductHeader";
 import { addImage } from "@/app/functions/AddImage";
 import { removeImage } from "@/app/functions/RemoveImage";
@@ -84,7 +76,7 @@ export default function EditProductForm({
   };
 
   return (
-    <div className="fixed inset-0 bg-black  items-center justify-center p-4 flex flex-col md:pl-62">
+    <div className="fixed inset-0 bg-black  items-center justify-center p-4 flex flex-col md:pl-62 z-20">
       <ProductHeader headerText={`Edit: ${product.id}`} onClose={onClose} />
       <div className="bg-black rounded-2xl p-2 max-w-2xl w-full max-h-[90vh] overflow-y-auto relative">
         <ImageUploader

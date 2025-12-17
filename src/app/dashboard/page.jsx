@@ -9,6 +9,11 @@ import NewBusinesses from "../Components/Dashboard/NewBusiness";
 import DashboardBusinessCard from "../Components/Dashboard/DashboardBusinessCard";
 import { Plus, Settings } from "react-feather";
 import DashBoardSidebar from "../Components/Dashboard/DashBoardSideBar";
+import BusinessFooter from "../Components/Business/BusinessFooter";
+
+export const metaData = {
+  title: "Dashboard - XIFAU",
+};
 
 export default function DashBoard() {
   const [userData, setUserData] = useState(null);
@@ -16,24 +21,62 @@ export default function DashBoard() {
   const [isCreatingBusiness, setIsCreatingBusiness] = useState(false);
 
   useEffect(() => {
-    if (loading) return;
+    if (loading || !user) return;
 
-    const userReference = doc(db, `users/${user.uid}`);
+    const userReference = doc(db, `users/${user?.uid}`);
     const unsubscribe = onSnapshot(userReference, (snapshot) => {
-      setUserData({ id: snapshot.id, ...snapshot.data() });
+      if (snapshot.exists()) {
+        setUserData({ id: snapshot.id, ...snapshot.data() });
+      }
     });
     return () => unsubscribe();
-  }, [user, loading]);
+  }, [user]);
 
-  return (
-    <>
-      {loading ? (
-        <div className="flex items-center justify-center h-screen text-neutral-500">
-          Loading dashboard...
+  if (loading)
+    return (
+      <div className="flex items-center justify-center h-screen text-neutral-500">
+        Loading dashboard...
+      </div>
+    );
+
+  if (!user || !userData)
+    return (
+      <>
+        {" "}
+        <div className="flex flex-col items-center justify-center h-screen ">
+          <p className="text-neutral-300 font-bold">You are not Signed in.</p>
+          <p className="text-neutral-500 font-semibold">
+            Please Sign into you XIFAU account to continue
+          </p>
+          <Link
+            className="px-10 py-1 my-1 rounded-full font-bold text-sm transition-colors duration-300  bg-[#3182CE] text-white  text-center "
+            href={"/join"}
+          >
+            Join
+          </Link>
+          <Link
+            className="px-10 py-1 my-1 rounded-full font-bold text-sm transition-colors duration-300  bg-[#3182CE] text-white  text-center "
+            href={"/signin"}
+          >
+            Sign in
+          </Link>
+
+          <Link
+            className="px-10 py-1 my-1 rounded-full font-bold text-sm transition-colors duration-300  bg-[#3182CE] text-white  text-center "
+            href={"/"}
+          >
+            Home Page
+          </Link>
         </div>
-      ) : (
-        userData && (
-          <div className="p-2 min-h-screen">
+        <BusinessFooter />
+      </>
+    );
+
+  if (user && userData) {
+    return (
+      <>
+        {userData && (
+          <div className="min-h-screen">
             {/* Sidebar */}
             <div className="hidden md:block">
               <DashBoardSidebar
@@ -61,29 +104,6 @@ export default function DashBoard() {
               </div>
             </div>
 
-            {/* Mobile action buttons */}
-            <div className="flex flex-col gap-3 w-full md:hidden">
-              <button
-                aria-label="Open settings"
-                className="p-2 bg-neutral-900/80 rounded-md flex items-center gap-2 w-full font-bold hover:bg-purple-600 transition-all hover:scale-105"
-              >
-                <Settings size={16} /> Settings
-              </button>
-              {userData.businesses.length >= 3 ? (
-                <div className="p-2 text-red-500 font-semibold text-center">
-                  You’ve reached the maximum of 3 businesses for this account.
-                </div>
-              ) : (
-                <button
-                  aria-label="Create new business"
-                  className="p-2 bg-neutral-900/80 rounded-md flex items-center gap-2 w-full font-bold cursor-pointer hover:bg-green-600 transition-all hover:scale-105"
-                  onClick={() => setIsCreatingBusiness(true)}
-                >
-                  <Plus size={16} /> Create
-                </button>
-              )}
-            </div>
-
             {/* Main Content */}
             <div className="min-h-screen bg-neutral-950 text-neutral-100 p-4 font-sans transition-colors duration-300 md:ml-64">
               {isCreatingBusiness ? (
@@ -93,24 +113,24 @@ export default function DashBoard() {
                 />
               ) : (
                 <>
-                  {userData.businesses.length < 1 ? (
+                  {userData?.businesses?.length < 1 ? (
                     <div className="flex flex-col items-center justify-center text-center p-6 border rounded-md bg-neutral-900/30">
                       <p className="mb-4 text-neutral-400">
                         You don't have any business yet. Create one to get
                         started.
                       </p>
                       <button
-                        className="p-2 bg-green-600 rounded-md text-white font-bold hover:bg-green-700 transition-colors"
+                        className="p-2 bg-green-600 rounded-md text-white font-bold hover:bg-green-700 transition-colors whitespace-nowrap flex gap-2 active:bg-green-800"
                         onClick={() =>
                           setIsCreatingBusiness(!isCreatingBusiness)
                         }
                       >
-                        <Plus size={16} /> Create Business
+                        Create Business
                       </button>
                     </div>
                   ) : (
                     <div className="grid gap-4 w-full md:grid-cols-2 lg:grid-cols-3">
-                      {userData.businesses.map((businessName) => (
+                      {userData?.businesses?.map((businessName) => (
                         <DashboardBusinessCard
                           key={businessName}
                           businessName={businessName}
@@ -122,38 +142,34 @@ export default function DashBoard() {
                 </>
               )}
             </div>
+            {/* Mobile action buttons */}
+            <div className="flex flex-col gap-3 w-full md:hidden py-4 px-1">
+              <button
+                aria-label="Open settings"
+                className="p-2 bg-neutral-900/80 rounded-md flex items-center gap-2 w-full font-bold hover:bg-purple-600 transition-all hover:scale-101"
+              >
+                <Settings size={16} /> Settings
+              </button>
+              {userData?.businesses?.length >= 3 ? (
+                <div className="p-2 text-red-500 font-semibold text-center">
+                  You’ve reached the maximum of 3 businesses for this account.
+                </div>
+              ) : (
+                <button
+                  aria-label="Create new business"
+                  className="p-2 bg-neutral-900/80 rounded-md flex items-center gap-2 w-full font-bold cursor-pointer hover:bg-green-600 transition-all hover:scale-101"
+                  onClick={() => setIsCreatingBusiness(true)}
+                >
+                  <Plus size={16} /> Create
+                </button>
+              )}
+            </div>
 
             {/* Footer */}
-            <div className="md:ml-64 border-t border-neutral-800 py-3">
-              <div className="max-w-6xl mx-auto text-center text-neutral-500 text-sm">
-                <p>
-                  &copy; {new Date().getFullYear()} XIFAU. All rights reserved.
-                </p>
-                <div className="mt-2 space-x-4">
-                  <Link
-                    href="/terms"
-                    className="hover:underline transition-colors"
-                  >
-                    Terms of Service
-                  </Link>
-                  <Link
-                    href="/privacy"
-                    className="hover:underline transition-colors"
-                  >
-                    Privacy Policy
-                  </Link>
-                  <Link
-                    href="/faq"
-                    className="hover:underline transition-colors"
-                  >
-                    FAQ
-                  </Link>
-                </div>
-              </div>
-            </div>
+            <BusinessFooter />
           </div>
-        )
-      )}
-    </>
-  );
+        )}
+      </>
+    );
+  }
 }

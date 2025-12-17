@@ -9,9 +9,7 @@ export default function ChoseCategory({
   return (
     <div className="flex flex-col gap-2">
       <EnterInput
-        value={
-          currentCategory.charAt(0).toUpperCase() + currentCategory.slice(1)
-        }
+        value={currentCategory.toUpperCase()}
         type="text"
         setValue={changeCurrentCategory}
         label="Category"
@@ -25,8 +23,8 @@ export default function ChoseCategory({
             onClick={() => changeCurrentCategory("general")}
             className={`flex gap-2  bg-neutral-50/5 px-5 py-2 rounded-md ${
               currentCategory === "general"
-                ? "bg-blue-50 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400"
-                : "text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
+                ? " bg-blue-900/40 text-blue-400"
+                : " text-gray-300 hover:bg-gray-800"
             }`}
             key={"general"}
           >
@@ -34,7 +32,7 @@ export default function ChoseCategory({
               htmlFor={"general"}
               className={`flex gap-1 items-center  text-sm`}
             >
-              {profWord("general")}
+              GENERAL
             </label>
             <input
               checked={currentCategory === "general"}
@@ -51,17 +49,16 @@ export default function ChoseCategory({
             onClick={() => changeCurrentCategory(category)}
             className={`flex gap-2  bg-neutral-50/5 px-5 py-2 rounded-md ${
               currentCategory === category
-                ? "bg-blue-50 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400"
-                : "text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
+                ? " bg-blue-900/40 text-blue-400"
+                : " text-gray-300 hover:bg-gray-800"
             }`}
             key={category}
           >
             <label
               htmlFor={category}
-              className={`flex gap-1 items-center text-sm`}
+              className={`flex gap-1 items-center text-sm whitespace-nowrap`}
             >
-              {profWord(category)}{" "}
-              {/* {GetIcon(category, "w-4 h-4")} {profWord(category)} */}
+              {profWord(category, "all")}
             </label>
             <input
               onChange={(e) => changeCurrentCategory(e.target.value)}

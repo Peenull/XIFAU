@@ -7,12 +7,12 @@ export default function DashBoardSidebar({ userData, setIsCreatingBusiness }) {
     <aside className="fixed top-0 left-0 z-40 w-64 h-screen bg-gradient-to-b from-black via-neutral-900 to-neutral-800 text-white p-4 flex flex-col border-r border-gray-700">
       <div className="mb-6 flex flex-col items-center gap-3">
         <div className="w-16 h-16 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center text-xl font-bold shadow-md">
-          {userData.name[0]}
+          {userData?.name[0]}
         </div>
         <div className="text-center">
-          <h1 className="text-xl font-semibold">{userData.name}</h1>
-          <p className="text-sm text-neutral-400">{userData.email}</p>
-          <p className="text-xs text-neutral-500 italic">ID: {userData.id}</p>
+          <h1 className="text-xl font-semibold">{userData?.name}</h1>
+          <p className="text-sm text-neutral-400">{userData?.email}</p>
+          <p className="text-xs text-neutral-500 italic">ID: {userData?.id}</p>
         </div>
       </div>
 
@@ -28,7 +28,7 @@ export default function DashBoardSidebar({ userData, setIsCreatingBusiness }) {
         >
           <Settings size={16} /> Settings
         </button>
-        {userData.businesses.length >= 3 ? (
+        {userData?.businesses.length >= 3 ? (
           <div className="p-2 text-red-500 font-semibold text-center">
             You’ve reached the maximum of 3 businesses for this account.
           </div>

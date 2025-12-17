@@ -16,7 +16,10 @@ const BusinessViewProduct = ({
 }) => {
   return (
     <div className="fixed inset-0 flex flex-col items-center justify-center bg-black md:pl-64 z-30">
-      <ProductHeader headerText={`ID: ${product.id}`} onClose={onClose} />
+      <ProductHeader
+        headerText={`${product.id} / ${profWord(product.category, "all")}`}
+        onClose={onClose}
+      />
       <div className="md:rounded-2xl p-2 h-screen w-full md:max-h-[90vh] overflow-y-auto relative shadow-xl transition-colors duration-30 bg-black ">
         <div className="flex flex-col md:flex-row gap-8">
           <img
