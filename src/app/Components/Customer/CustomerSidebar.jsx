@@ -6,82 +6,95 @@ import { profWord } from "../../functions/ProfWord";
 import { Grid, Save } from "react-feather";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "../../../../lib/firebase";
-import { FaDotCircle } from "react-icons/fa";
 
 export default function CustomerSidebar({ exactLocation, currentCategory }) {
-  const [user, loading] = useAuthState(auth);
+  const [user] = useAuthState(auth);
   const { currentBusinessData } = useContext(BusinessDataStates);
 
   return (
-    <aside className="fixed top-0 left-0 z-40 w-64 h-screen bg-black text-white p-4 flex flex-col border-r border-gray-700">
-      {currentBusinessData?.logoURL && (
-        <Link href={`/${currentBusinessData?.businessName}`}>
-          {" "}
-          <img
-            src={currentBusinessData?.logoURL}
-            alt={`${currentBusinessData?.businessName} logo`}
-            className="w-12 h-12 rounded-full object-cover border"
-          />
+    <aside className="fixed top-0 left-0 z-40 w-64 h-screen bg-black text-white flex flex-col border-r border-gray-800">
+      {/* Header */}
+      <div className="p-6 flex flex-col items-center border-b border-gray-800">
+        {currentBusinessData?.logoURL && (
+          <Link href={`/${currentBusinessData?.businessName}`}>
+            <img
+              src={currentBusinessData?.logoURL}
+              alt={`${currentBusinessData?.businessName} logo`}
+              className="w-16 h-16 rounded-full object-cover border border-gray-600 hover:scale-105 transition-transform"
+            />
+          </Link>
+        )}
+        <Link
+          href={`/${currentBusinessData?.businessName}`}
+          className="mt-4 text-xl font-semibold tracking-wide hover:text-gray-300 transition-colors"
+        >
+          {profWord(currentBusinessData?.businessName, "all")}
         </Link>
-      )}
-      <Link
-        href={`/${currentBusinessData?.businessName}`}
-        className="text-2xl font-bold mb-4"
-      >
-        {profWord(currentBusinessData?.businessName, "all")}
-      </Link>
-      <nav className="border-b">
-        <h2 className="text-lg font-semibold mb-2">Categories</h2>
+      </div>
+
+      {/* Categories */}
+      <nav className="flex-1 p-5 border-b border-gray-800">
+        <h2 className="text-xs uppercase tracking-wider text-gray-400 mb-4">
+          Categories
+        </h2>
         <ul className="space-y-2">
-          <li
-            className={`flex items-center p-2 rounded-lg gap-2 ${
-              exactLocation == currentBusinessData?.businessName
-                ? "bg-gray-700"
-                : "hover:bg-gray-800"
+          <Link
+            href={`/${currentBusinessData?.businessName}`}
+            className={`flex items-center p-2 rounded-lg transition-colors ${
+              exactLocation === currentBusinessData?.businessName
+                ? "bg-gray-700 text-white"
+                : "hover:bg-gray-800 text-gray-300"
             }`}
           >
-            <Link href={`/${currentBusinessData?.businessName}`}>All</Link>
-          </li>
+            <span className="font-medium">All</span>
+          </Link>
           {currentBusinessData?.categories?.map((category) => (
-            <li
-              className={` p-2 rounded-lg items-center gap-1 flex ${
-                currentCategory === category
-                  ? "bg-gray-700"
-                  : "hover:bg-gray-800"
-              }`}
+            <Link
+              href={`/${currentBusinessData?.businessName}/${category}`}
               key={category}
+              className={`flex items-center p-2 rounded-lg transition-colors ${
+                currentCategory === category
+                  ? "bg-gray-700 text-white"
+                  : "hover:bg-gray-800 text-gray-300"
+              }`}
             >
-              <FaDotCircle />
-              <Link href={`/${currentBusinessData?.businessName}/${category}`}>
-                {profWord(category)}
-              </Link>
-            </li>
+              <span className="font-medium">{profWord(category)}</span>
+            </Link>
           ))}
         </ul>
       </nav>
-      {user?.uid == currentBusinessData?.ownerId && (
-        <div>
+
+      {/* Owner Controls */}
+      {user?.uid === currentBusinessData?.ownerId && (
+        <div className="p-5">
+          <h2 className="text-xs uppercase tracking-wider text-gray-400 mb-4">
+            Manage
+          </h2>
           <ul className="space-y-2">
             <li>
               <Link
                 href={`/dashboard/${currentBusinessData?.businessName}`}
-                className={`flex items-center gap-2 p-2 rounded-lg font-bold ${
-                  exactLocation == "dashboard"
-                    ? "bg-gray-700"
-                    : "hover:bg-gray-800"
+                className={`flex items-center gap-2 p-2 rounded-lg transition-colors ${
+                  exactLocation === "dashboard"
+                    ? "bg-gray-700 text-white"
+                    : "hover:bg-gray-800 text-gray-300"
                 }`}
               >
-                <Grid size={20} />
-                <span>Business</span>
+                <Grid size={18} />
+                <span className="font-medium">Business</span>
               </Link>
+            </li>
+            <li>
               <Link
                 href={`/${currentBusinessData?.businessName}/saved`}
-                className={`flex items-center gap-2 p-2 rounded-lg ${
-                  exactLocation == "saved" ? "bg-gray-700" : "hover:bg-gray-800"
+                className={`flex items-center gap-2 p-2 rounded-lg transition-colors ${
+                  exactLocation === "saved"
+                    ? "bg-gray-700 text-white"
+                    : "hover:bg-gray-800 text-gray-300"
                 }`}
               >
-                <Save size={20} className="text-white" />
-                <span>Saved</span>
+                <Save size={18} />
+                <span className="font-medium">Saved</span>
               </Link>
             </li>
           </ul>

@@ -5,8 +5,29 @@ import { fetchProducts } from "@/app/functions/FetchProducts";
 import NoProducts from "@/app/Components/Notification/NoProducts";
 import CustomerFooter from "@/app/Components/Customer/CustomerFooter";
 import BottomNavBar from "../Components/Customer/BottomNavBar";
+import { doc, getDoc } from "firebase/firestore";
+import { db } from "../../../lib/firebase";
+import { profWord } from "../functions/ProfWord";
 
 const range = 15;
+
+export async function generateMetadata({ params }) {
+  const { businessName } = await params;
+  const businessRef = doc(db, `businesses/${businessName}`);
+  const business = await getDoc(businessRef);
+  if (business) {
+    return {
+      title: ` ${profWord(businessName, "all")} - ${business.businessMotto}`,
+      description: business.description,
+      icons: { icon: business.logoURL },
+      openGraph: {
+        title: business.businessName,
+        description: business.description?.join(" "),
+        images: [business.logoURL],
+      },
+    };
+  }
+}
 
 export default async function Home({ params }) {
   const { businessName } = await params;

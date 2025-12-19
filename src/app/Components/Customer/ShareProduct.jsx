@@ -19,7 +19,7 @@ export default function ShareProduct({
         .share({
           title: profWord(product.name),
           text: `${profWord(product.name)}\n\n ${product.description.map(
-            (d) => ` ${d}`
+            (d) => ` ${profWord(d)}`
           )}`,
           url: url,
         })

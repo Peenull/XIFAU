@@ -23,8 +23,11 @@ import Link from "next/link";
 import VisitDashboard from "@/app/Components/Business/VisitDashboard";
 import MainMetaDataProvider from "@/app/Components/Customer/MainMetaDataProvider";
 import { waitMe } from "@/app/Components/General/WaitMe";
+import BusinessFooter from "@/app/Components/Business/BusinessFooter";
+import AddProductsForm from "@/app/Components/Business/AddProductsForm";
 const initialState = {
   showAddProductForm: false,
+  showAddProductsForm: false,
   isAddingCategory: false,
   showEditProductForm: false,
   editingProduct: null,
@@ -36,6 +39,9 @@ function dashboardReducer(state, action) {
   switch (action.type) {
     case "OPEN_ADD_PRODUCT_FORM":
       return { ...initialState, showAddProductForm: true };
+    case "OPEN_ADD_PRODUCTS_FORM":
+      return { ...initialState, showAddProductsForm: true };
+      return;
     case "OPEN_EDIT_PRODUCT_FORM":
       return {
         ...initialState,
@@ -64,6 +70,7 @@ export default function DashboardPage() {
   const [dashboardState, dispatch] = useReducer(dashboardReducer, initialState);
   const {
     showAddProductForm,
+    showAddProductsForm,
     showEditProductForm,
     editingProduct,
     isModalOpen,
@@ -124,14 +131,13 @@ export default function DashboardPage() {
     return () => unsubscribe();
   }, [user]);
 
-  const handleProductAdded = async (newId, product) => {
+  const handleProductAdded = async (product, multi = false) => {
     setFetching(true);
     window.scrollTo({ top: 0 });
-    await waitMe(50);
+    await waitMe(100);
 
-    if (product && newId) {
+    if (product) {
       const category = product.category;
-      product.id = newId;
       setProducts((prev) => ({
         ...prev,
         [category]: [product, ...(prev[category] || [])],
@@ -145,16 +151,18 @@ export default function DashboardPage() {
     } else {
       setFetching(false);
     }
-    dispatch({ type: "CLOSE_MODAL" });
+    if (!multi) {
+      dispatch({ type: "CLOSE_MODAL" });
+    }
     setFetching(false);
   };
 
-  const handleProductDeleted = (deletedId, category) => {
+  const handleProductDeleted = (deletedProduct) => {
     let newProducts;
+    const category = deletedProduct.category;
+    const id = deletedProduct.id;
     if (products[category]) {
-      newProducts = products[category].filter(
-        (product) => product.id !== deletedId
-      );
+      newProducts = products[category].filter((product) => product.id !== id);
     }
     setProducts((prev) => ({
       ...prev,
@@ -163,7 +171,7 @@ export default function DashboardPage() {
 
     if (category !== "all") {
       const newProducts = products["all"].filter(
-        (product) => product.id !== deletedId
+        (product) => product.id !== id
       );
       setProducts((prev) => ({
         ...prev,
@@ -228,18 +236,27 @@ export default function DashboardPage() {
             </header>
 
             <section>
-              <div className="flex items-center justify-between mb-4 sticky top-0 z-10 bg-black backdrop-blur-sm border-b py-2 border-b-neutral-800 gap-2 md:hidden">
+              <div className="flex flex-col items-center justify-between mb-4 sticky top-0 z-10 bg-black backdrop-blur-sm border-b py-1 border-b-neutral-800 gap-2 md:hidden">
                 <CategoriesMapper
                   categories={business.categories}
                   currentCategory={category}
                   changeCurrentCategory={changeCurrentCategory}
                 />
-                <button
-                  onClick={() => dispatch({ type: "OPEN_ADD_PRODUCT_FORM" })}
-                  className="py-2 px-6 rounded-full font-bold text-sm sm:text-lg bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer self-end shadow"
-                >
-                  Add
-                </button>
+                <div className="w-full flex gap-2">
+                  {" "}
+                  <button
+                    onClick={() => dispatch({ type: "OPEN_ADD_PRODUCTS_FORM" })}
+                    className="py-2 px-6 rounded-full font-bold text-sm sm:text-lg bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer self-end shadow w-full"
+                  >
+                    Add Multiple
+                  </button>{" "}
+                  <button
+                    onClick={() => dispatch({ type: "OPEN_ADD_PRODUCT_FORM" })}
+                    className="py-2 px-6 rounded-full font-bold text-sm sm:text-lg bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer self-end shadow w-full"
+                  >
+                    Add One
+                  </button>
+                </div>
               </div>
 
               {loadingProducts ? (
@@ -270,14 +287,23 @@ export default function DashboardPage() {
                 />
               )}
 
+              {showAddProductsForm && (
+                <AddProductsForm
+                  onClose={() => dispatch({ type: "CLOSE_MODAL" })}
+                  onProductAdded={handleProductAdded}
+                  business={business}
+                />
+              )}
+
               {showEditProductForm && editingProduct && (
                 <EditProductForm
                   product={editingProduct}
                   businessName={business.businessName}
                   onClose={() => dispatch({ type: "CLOSE_MODAL" })}
-                  onProductEdited={(id, category) => {
-                    handleProductAdded(id, category);
-                    handleProductDeleted(id, category);
+                  onProductEdited={(product) => {
+                    console.log(product);
+                    handleProductDeleted(product);
+                    handleProductAdded(product);
                   }}
                 />
               )}
@@ -295,33 +321,7 @@ export default function DashboardPage() {
               />
             )}
           </div>
-          <div className="md:ml-64 border-t border-t-neutral-800 py-3">
-            <div className="max-w-6xl mx-auto text-center text-secondary dark:text-gray-500 text-sm">
-              <p>
-                &copy; {new Date().getFullYear()} XIFAU. All rights reserved.
-              </p>
-              <div className="mt-2 space-x-4">
-                <Link
-                  href="/terms"
-                  className="hover:text-foreground dark:hover:text-background transition-colors"
-                >
-                  Terms of Service
-                </Link>
-                <Link
-                  href="/privacy"
-                  className="hover:text-foreground dark:hover:text-background transition-colors"
-                >
-                  Privacy Policy
-                </Link>
-                <Link
-                  href="/faq"
-                  className="hover:text-foreground dark:hover:text-background transition-colors"
-                >
-                  FAQ
-                </Link>
-              </div>
-            </div>
-          </div>
+          <BusinessFooter />
         </div>
       </div>
     </>

@@ -22,15 +22,21 @@ function BusinessSidebar({ category, setCategory, business, dispatch }) {
             {profWord(business?.businessName, "all")}
           </h1>
         </div>
-
-        {/* Add Product */}
-        <button
-          onClick={() => dispatch({ type: "OPEN_ADD_PRODUCT_FORM" })}
-          className="py-2 px-6 rounded-md font-bold text-sm sm:text-lg bg-indigo-600 hover:bg-indigo-500 transition-colors w-full shadow-md"
-        >
-          + Add Product
-        </button>
-
+        <div className="flex flex-col gap-2 w-full">
+          {" "}
+          <button
+            onClick={() => dispatch({ type: "OPEN_ADD_PRODUCT_FORM" })}
+            className="py-2 px-6 rounded-md font-bold text-sm sm:text-lg bg-indigo-600 hover:bg-indigo-500 transition-colors w-full shadow-md"
+          >
+            Add One
+          </button>
+          <button
+            onClick={() => dispatch({ type: "OPEN_ADD_PRODUCTS_FORM" })}
+            className="py-2 px-6 rounded-md font-bold text-sm sm:text-lg bg-indigo-600 hover:bg-indigo-500 transition-colors w-full shadow-md"
+          >
+            Add Multiple
+          </button>{" "}
+        </div>
         {/* Categories */}
         <hr className="border-neutral-700 my-4" />
         <h2 className="text-lg font-semibold mb-2">Categories</h2>
@@ -62,7 +68,6 @@ function BusinessSidebar({ category, setCategory, business, dispatch }) {
             </li>
           ))}
         </ul>
-
         {/* Actions */}
         <div className="flex flex-col gap-2 w-full mt-4">
           <VisitBusinessSite businessName={business?.businessName} />

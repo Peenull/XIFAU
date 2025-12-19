@@ -1,13 +1,12 @@
-// src/app/Components/BusinessPageFooterClient.jsx
 "use client";
 
 import { useContext } from "react";
 import { BusinessDataStates } from "./BusinessDataProvider";
 import { Loader, Mail, Phone, PhoneCall } from "react-feather";
-import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa";
 import { profWord } from "@/app/functions/ProfWord";
 import ShareSite from "../General/ShareSite";
+import BusinessFooter from "../Business/BusinessFooter";
 
 export default function CustomerFooter() {
   const { currentBusinessData } = useContext(BusinessDataStates);
@@ -22,7 +21,7 @@ export default function CustomerFooter() {
 
   return (
     <footer className="bg-light dark:bg-dark text-secondary dark:text-gray-300 p-4 sm:px-8 mt-12">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 border-b border-light dark:border-dark pb-8 mb-2">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 border-light dark:border-dark pb-8 mb-2">
         <div className="col-span-1">
           <h3 className="text-xl font-bold text-foreground dark:text-background mb-4">
             {profWord(currentBusinessData.businessName, "all")}
@@ -75,29 +74,7 @@ export default function CustomerFooter() {
         <ShareSite business={currentBusinessData} bright />
       </div>
 
-      <div className="max-w-6xl mx-auto text-center text-secondary dark:text-gray-500 text-sm">
-        <p>&copy; {new Date().getFullYear()} XIFAU. All rights reserved.</p>
-        <div className="mt-2 space-x-4">
-          <Link
-            href="/terms"
-            className="hover:text-foreground dark:hover:text-background transition-colors"
-          >
-            Terms of Service
-          </Link>
-          <Link
-            href="/privacy"
-            className="hover:text-foreground dark:hover:text-background transition-colors"
-          >
-            Privacy Policy
-          </Link>
-          <Link
-            href="/faq"
-            className="hover:text-foreground dark:hover:text-background transition-colors"
-          >
-            FAQ
-          </Link>
-        </div>
-      </div>
+      <BusinessFooter />
     </footer>
   );
 }

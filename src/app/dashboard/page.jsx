@@ -39,7 +39,7 @@ export default function DashBoard() {
       </div>
     );
 
-  if (!user || !userData)
+  if ((!user || !userData) && !loading)
     return (
       <>
         {" "}

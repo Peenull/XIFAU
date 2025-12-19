@@ -31,6 +31,10 @@ export default function NewBusinesses({
 
   const handleCreateBusiness = async (e) => {
     e.preventDefault();
+    if (!logoFile) {
+      notify("Please Select an Image.", false, 4000);
+      return;
+    }
 
     if (!user) {
       notify("Create an account to have a business.", false, 3000);

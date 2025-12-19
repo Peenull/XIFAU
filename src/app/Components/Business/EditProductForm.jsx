@@ -48,6 +48,9 @@ export default function EditProductForm({
         await removeImage(product.imagePath);
         changedProperties["imageURL"] = returnedImageProp.imageURL;
         changedProperties["imagePath"] = returnedImageProp.imagePath;
+      } else {
+        changedProperties["imageURL"] = product.imageURL;
+        changedProperties["imagePath"] = product.imagePath;
       }
 
       const descriptionArray = description
@@ -59,12 +62,14 @@ export default function EditProductForm({
         `businesses/${businessName}/products/${product.id}`
       );
 
-      await updateDoc(productRef, {
+      const newProduct = {
         ...changedProperties,
         description: descriptionArray,
-      });
+      };
 
-      onProductEdited(product.id, category);
+      await updateDoc(productRef, newProduct);
+
+      onProductEdited({ id: product.id, ...newProduct });
       onClose();
       notify("Product Updated.", true, 3000);
     } catch (error) {

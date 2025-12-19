@@ -44,9 +44,7 @@ export default function Prompt({
         className="bg-neutral-950 rounded-xl shadow-lg p-6 w-full max-w-sm animate-fade-in relative z-50"
         style={{ minWidth: 320 }}
       >
-        <div className="mb-4 text-lg font-semibold text-gray-900 dark:text-white">
-          {message}
-        </div>
+        <div className="mb-4 text-lg font-semibold text-white">{message}</div>
         {type === "input" && (
           <div className="mb-4">
             {inputLabel && (
@@ -65,7 +63,7 @@ export default function Prompt({
         )}
         <div className="flex justify-end gap-2">
           <button
-            className="px-4 py-2 rounded bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600 font-semibold"
+            className="px-4 py-2 rounded bg-gray-700 text-gray-200 hover:bg-gray-600 font-semibold"
             onClick={() => {
               setInputValue("");
               onCancel && onCancel();

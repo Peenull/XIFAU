@@ -3,14 +3,9 @@ import { useContext, useState } from "react";
 import { States } from "../General/Director";
 import ImageUploader from "../General/ImageUploader";
 import EnterInput from "../General/EnterInput";
-import { db } from "../../../../lib/firebase";
-import { addDoc, collection } from "firebase/firestore";
 import ProductHeader from "./ProductHeader";
-import { addImage } from "@/app/functions/AddImage";
 import ChoseCategory from "./ChoseCategory";
-import editBusinessData from "@/app/functions/EditBusinessData";
-import { UnProfWord } from "@/app/functions/UnProfWord";
-import { profWord } from "@/app/functions/ProfWord";
+import { addProduct } from "@/app/functions/AddProduct";
 
 export default function AddProductForm({ onClose, onProductAdded, business }) {
   const [name, setName] = useState("");
@@ -24,63 +19,39 @@ export default function AddProductForm({ onClose, onProductAdded, business }) {
   const { notify } = useContext(States);
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!imageFile) {
-      notify("Please Select an Image.", false, 4000);
-      return;
-    }
-    setIsLoading(true);
-
-    const descriptionArray = description
-      .split("\n")
-      .filter((line) => line.trim() !== "");
-
     try {
-      const { imagePath, imageURL } = await addImage(
-        imageFile,
-        business.businessName
-      );
-
-      const categoryRef = collection(
-        db,
-        `businesses/${business.businessName}/products`
-      );
-
-      const validCategory = UnProfWord(chosenCategory);
-      const product = {
+      e.preventDefault();
+      if (!imageFile) {
+        notify("Please Select an Image.", false, 4000);
+        window.scrollTo({ top: 0 });
+        return;
+      }
+      setIsLoading(true);
+      const product = await addProduct(
         name,
         price,
-        description: descriptionArray,
-        imageURL,
-        imagePath,
-        category: validCategory,
-        createdAt: Date.now(),
-      };
-      const docRef = await addDoc(categoryRef, product);
-
-      if (!categories.includes(validCategory) && validCategory !== "all") {
-        await editBusinessData(
-          { categories: [...categories, validCategory] },
-          "update",
-          business.businessName
-        );
+        description,
+        chosenCategory,
+        imageFile,
+        categories,
+        business
+      );
+      if (product) {
+        notify("Product added", true, 2000);
+        onProductAdded(product);
+        onClose();
       }
 
-      if (typeof onProductAdded === "function") {
-        onProductAdded(docRef.id, product);
-      }
-
-      onClose();
-      notify(`Product Added to ${profWord(validCategory, "all")}.`, true, 3000);
-    } catch (error) {
-      notify(`Error: ${error.message}`, false, 6000);
-    } finally {
       setIsLoading(false);
+    } catch (error) {
+      console.error(error);
+      setIsLoading(false);
+      notify(`Product Not Added ${error}`, false, 2000);
     }
   };
 
   return (
-    <div className="fixed inset-0 bg-black flex flex-col items-center justify-center p-4 w-full md:pl-64 z-30">
+    <div className="fixed inset-0 bg-black flex flex-col items-center justify-center p-2 w-full md:pl-64 z-30">
       <ProductHeader onClose={onClose} headerText={"Add new product"} />
       <div className="bg-black rounded-2xl p-2 max-w-2xl w-full max-h-[90vh] overflow-y-auto relative">
         <form
@@ -91,7 +62,6 @@ export default function AddProductForm({ onClose, onProductAdded, business }) {
             caption={"Product Image"}
             onFileSelected={setImageFile}
           />
-
           <ChoseCategory
             currentCategory={chosenCategory}
             changeCurrentCategory={setChosenCategory}

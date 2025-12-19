@@ -32,7 +32,7 @@ function DeleteProduct({
 
       notify("Product deleted successfully.", true, 2000);
       if (typeof onProductDeleted === "function") {
-        onProductDeleted(product.id, product.category);
+        onProductDeleted({ id: product.id, ...product });
       }
       if (onClose) onClose();
     } catch (error) {
@@ -41,7 +41,7 @@ function DeleteProduct({
         await deleteDoc(productRef);
         notify("Product deleted successfully.", true, 2000);
         if (typeof onProductDeleted === "function") {
-          onProductDeleted(product.id);
+          onProductDeleted({ id: product.id, ...product });
         }
         if (onClose) onClose();
         return;

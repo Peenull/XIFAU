@@ -4,13 +4,12 @@ import { Masonry } from "react-plock";
 import { ProductCard } from "./ProductCard";
 import { fetchProducts } from "../../functions/FetchProducts";
 import { ArrowUp, Loader } from "react-feather";
-import MainMetaDataProvider from "./MainMetaDataProvider";
 
 /**
  *
  * @returns {JSX.Element}
  */
-const ProductsMapper = ({ initialProducts, category, businessId }) => {
+const ProductsMapper = ({ initialProducts, category, businessName }) => {
   const [products, setProducts] = useState(initialProducts);
   const observingRef = useRef(null);
   const [loading, setLoading] = useState(false);
@@ -18,13 +17,15 @@ const ProductsMapper = ({ initialProducts, category, businessId }) => {
 
   const range = 15;
 
+  console.log(initialProducts);
+
   const loadMore = async () => {
     if (stop || loading) return;
     setLoading(true);
     try {
       const lastProduct = products[products.length - 1];
       const newProducts = await fetchProducts(
-        businessId,
+        businessName,
         category,
         lastProduct?.imageURL,
         range
@@ -60,13 +61,13 @@ const ProductsMapper = ({ initialProducts, category, businessId }) => {
         }
       },
       {
-        rootMargin: "100px",
+        rootMargin: "50px",
       }
     );
     observer.observe(observingRef.current);
     return () => observer.disconnect();
   }, [loading, stop, products]);
-
+  console.log(stop);
   return (
     <div className="p-2.5">
       <Masonry
@@ -77,7 +78,11 @@ const ProductsMapper = ({ initialProducts, category, businessId }) => {
           media: [300, 600, 9000, 1200],
         }}
         render={(item) => (
-          <ProductCard product={item} key={item.id} businessId={businessId} />
+          <ProductCard
+            product={item}
+            key={item.id}
+            businessName={businessName}
+          />
         )}
       />
       <div className="flex items-center justify-center m-4" ref={observingRef}>

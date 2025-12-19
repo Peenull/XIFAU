@@ -2,8 +2,7 @@ import Link from "next/link";
 import ContactCard from "../Contact/ContactCard";
 import SaveProduct from "../Save/SaveProduct";
 import ShareProduct from "./ShareProduct";
-import CustomerFooter from "./CustomerFooter";
-import BottomNavBar from "./BottomNavBar";
+
 import { profWord } from "@/app/functions/ProfWord";
 import { Circle } from "react-feather";
 
@@ -83,16 +82,7 @@ export default function ViewProduct({ product, category, businessName }) {
               </div>
             )}
           <div className="flex-grow"></div>
-          <div className="flex flex-col items-center gap-1.5">
-            {category && (
-              <Link
-                className={`py-2 px-4 whitespace-nowrap flex items-center justify-center w-full mt-4 gap-2 font-semibold rounded-full bg-neutral-950 hover:bg-neutral-900`}
-                href={`/${product.businessName}/${product.category}`}
-              >
-                {profWord(product.category)}
-              </Link>
-            )}
-          </div>
+
           <div className="flex flex-col items-center gap-3 pt-4 border-t border-light dark:border-dark transition-colors duration-300">
             <div className="flex items-center justify-around w-full gap-4">
               <SaveProduct product={product} />
@@ -103,8 +93,6 @@ export default function ViewProduct({ product, category, businessName }) {
           </div>
         </section>
       </div>
-      <CustomerFooter />
-      <BottomNavBar />
     </>
   );
 }

@@ -7,6 +7,8 @@ export const addImage = async (imageFile, businessName) => {
   let imageURL;
   let imagePath;
 
+  if (!businessName || !imageFile) return;
+
   try {
     if (UPLOAD_SERVICE === "CLOUDINARY") {
       const formData = new FormData();
