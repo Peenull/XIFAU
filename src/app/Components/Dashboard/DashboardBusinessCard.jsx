@@ -8,6 +8,7 @@ import VisitBusinessSite from "../Business/VisitBusinessSite";
 import ShareSite from "../General/ShareSite";
 import { States } from "../General/Director";
 import { Edit3 } from "react-feather";
+import Image from "next/image";
 
 export default function DashboardBusinessCard({ businessName }) {
   const [business, setBusiness] = useState(null);
@@ -28,7 +29,9 @@ export default function DashboardBusinessCard({ businessName }) {
   return (
     <div className="flex flex-col w-full justify-center border rounded-md border-neutral-900 p-4 gap-2 overflow-hidden">
       {business?.logoURL && (
-        <img
+        <Image
+          height={200}
+          width={200}
           className="w-full object-contain max-h-48 rounded-md"
           src={business?.logoURL}
           alt={`${business?.businessName} logo`}

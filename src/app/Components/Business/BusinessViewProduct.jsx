@@ -5,6 +5,7 @@ import ShareProduct from "../Customer/ShareProduct";
 import DeleteProduct from "./DeleteProduct";
 import EditProduct from "./EditProduct";
 import ProductHeader from "./ProductHeader";
+import Image from "next/image";
 
 const BusinessViewProduct = ({
   category,
@@ -22,7 +23,10 @@ const BusinessViewProduct = ({
       />
       <div className="md:rounded-2xl p-2 h-screen w-full md:max-h-[90vh] overflow-y-auto relative shadow-xl transition-colors duration-30 bg-black ">
         <div className="flex flex-col md:flex-row gap-8">
-          <img
+          <Image
+            height={400}
+            width={400}
+            loading="lazy"
             src={product.imageURL}
             alt={product.name}
             className="md:rounded-lg rounded-md w-full h-auto object-cover shadow-lg md:w-1/2"

@@ -22,7 +22,7 @@ export default function ShareSite({ business, bright = false }) {
           text: `${profWord(business.businessMotto, "all")} \n\n ${
             business.description
           } \n\nIXI.`,
-          url: url,
+          url,
         })
         .catch((error) => {
           if (error.name !== "AbortError") {
@@ -36,25 +36,28 @@ export default function ShareSite({ business, bright = false }) {
       notify("Link copied to clipboard!", true, 2000);
     }
   };
+
+  // Bright mode button
   if (bright) {
     return (
       <button
         title="Share this site with friends."
         onClick={shareSite}
-        className="bg-blue-600 flex items-center justify-center py-2 px-4 rounded-full cursor-pointer  gap-2 font-bold hover:bg-blue-500 active:bg-blue-700"
+        className="flex items-center gap-2 bg-blue-600 text-white font-semibold py-2 px-4 rounded-full cursor-pointer hover:bg-blue-500 active:bg-blue-700 transition-colors"
       >
-        <Share2 size={16} /> Share Website
+        <Share2 size={18} /> <span>Share Website</span>
       </button>
     );
   }
 
+  // Default mode button
   return (
     <button
       title="Share this site with friends."
       onClick={shareSite}
-      className="flex items-center justify-center gap-2 border rounded-full py-0.5 px-4  bg-neutral-800/50 hover:bg-gray-700/80  transition-colors whitespace-nowrap w-full"
+      className="flex items-center gap-2 border border-gray-500 rounded-full py-2 px-4 bg-neutral-800/50 text-gray-200 hover:bg-gray-700/80 transition-colors whitespace-nowrap"
     >
-      <Share2 size={16} />
+      <Share2 size={18} /> <span>Share</span>
     </button>
   );
 }

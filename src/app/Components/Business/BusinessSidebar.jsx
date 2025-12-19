@@ -3,6 +3,7 @@ import { profWord } from "../../functions/ProfWord";
 import VisitBusinessSite from "./VisitBusinessSite";
 import ShareSite from "../General/ShareSite";
 import VisitDashboard from "./VisitDashboard";
+import Image from "next/image";
 
 function BusinessSidebar({ category, setCategory, business, dispatch }) {
   return (
@@ -11,7 +12,9 @@ function BusinessSidebar({ category, setCategory, business, dispatch }) {
         {/* Branding */}
         <div className="flex flex-col items-center mb-6 gap-3">
           {business?.logoURL && (
-            <img
+            <Image
+              height={200}
+              width={200}
               loading="lazy"
               src={business?.logoURL}
               alt={`${business?.businessName} logo`}

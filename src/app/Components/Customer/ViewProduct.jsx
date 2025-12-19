@@ -5,6 +5,7 @@ import ShareProduct from "./ShareProduct";
 
 import { profWord } from "@/app/functions/ProfWord";
 import { Circle } from "react-feather";
+import Image from "next/image";
 
 export default function ViewProduct({ product, category, businessName }) {
   if (!product) {
@@ -44,7 +45,10 @@ export default function ViewProduct({ product, category, businessName }) {
     <>
       <div className="min-h-screen flex flex-col lg:flex-row p-1 sm:p-8 gap-6 bg-background transition-colors duration-300">
         <div className="lg:w-1/2 flex items-center justify-center bg-background rounded-lg shadow-lg overflow-hidden p-2 transition-colors duration-300">
-          <img
+          <Image
+            height={400}
+            width={400}
+            loading="lazy"
             src={product?.imageURL}
             alt={"Image"}
             className="max-w-full max-h-full object-contain rounded-lg"

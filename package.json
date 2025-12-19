@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build",
+    "build": "next build && workbox generateSW workbox-config.js",
     "start": "next start",
     "lint": "next lint",
     "emulators:start": "npx kill-port 4000 8080 9000 9099 9199 && npx firebase emulators:start"
@@ -36,6 +36,7 @@
     "eslint": "^9",
     "eslint-config-next": "^16.0.10",
     "kill-port": "^2.0.1",
-    "tailwindcss": "^4"
+    "tailwindcss": "^4",
+    "workbox-cli": "^7.4.0"
   }
 }

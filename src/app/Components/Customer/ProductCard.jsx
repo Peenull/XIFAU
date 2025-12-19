@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { memo } from "react";
 import OptionsMenu from "../General/OptionsMenu";
+import Image from "next/image";
 
 export const ProductCard = memo(({ product }) => {
   const handleImageError = (e) => {
@@ -21,7 +22,10 @@ export const ProductCard = memo(({ product }) => {
       >
         <div className="w-full min-h-[150px] bg-background flex items-center justify-center overflow-hidden transition-colors duration-300">
           {/* Image container with background and min-height */}
-          <img
+          <Image
+            height={200}
+            width={200}
+            loading="lazy"
             src={product.imageURL}
             alt={product.name || "Design Image"}
             className="w-full h-auto object-contain"

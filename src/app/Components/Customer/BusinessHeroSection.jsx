@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import ContactCard from "../Contact/ContactCard";
 import { BusinessDataStates } from "./BusinessDataProvider";
 import { profWord } from "@/app/functions/ProfWord";
-import MainMetaDataProvider from "./MainMetaDataProvider";
 
 export default function BusinessHeroSection() {
   const { currentBusinessData } = useContext(BusinessDataStates);

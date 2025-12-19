@@ -6,6 +6,7 @@ import { profWord } from "../../functions/ProfWord";
 import { Grid, Save } from "react-feather";
 import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "../../../../lib/firebase";
+import Image from "next/image";
 
 export default function CustomerSidebar({ exactLocation, currentCategory }) {
   const [user] = useAuthState(auth);
@@ -17,7 +18,9 @@ export default function CustomerSidebar({ exactLocation, currentCategory }) {
       <div className="p-6 flex flex-col items-center border-b border-gray-800">
         {currentBusinessData?.logoURL && (
           <Link href={`/${currentBusinessData?.businessName}`}>
-            <img
+            <Image
+              height={200}
+              width={200}
               src={currentBusinessData?.logoURL}
               alt={`${currentBusinessData?.businessName} logo`}
               className="w-16 h-16 rounded-full object-cover border border-gray-600 hover:scale-105 transition-transform"

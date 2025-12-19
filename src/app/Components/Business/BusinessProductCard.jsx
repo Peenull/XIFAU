@@ -2,6 +2,7 @@
 import DeleteProduct from "./DeleteProduct";
 import ShareProduct from "../Customer/ShareProduct";
 import EditProduct from "./EditProduct";
+import Image from "next/image";
 
 export default function BusinessProductCard({
   product,
@@ -20,7 +21,7 @@ export default function BusinessProductCard({
         className="cursor-pointer flex flex-col h-full"
       >
         <div className="w-full h-52 bg-neutral-800 flex items-center justify-center overflow-hidden">
-          <img
+          <Image
             height={200}
             width={200}
             src={product.imageURL}

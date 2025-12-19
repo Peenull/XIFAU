@@ -3,7 +3,6 @@ import { useContext } from "react";
 import { BusinessDataStates } from "./BusinessDataProvider";
 import Link from "next/link";
 import { profWord } from "../../functions/ProfWord";
-import MainMetaDataProvider from "./MainMetaDataProvider";
 
 export default function CustomerHeader({ businessName, currentCategory }) {
   const { currentBusinessData } = useContext(BusinessDataStates);

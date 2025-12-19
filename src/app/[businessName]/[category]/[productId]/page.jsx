@@ -50,21 +50,27 @@ export default async function Product({ params }) {
         category={category}
         businessName={businessName}
       />
-      <div className="flex flex-col items-center gap-1.5">
-        {category && (
-          <Link
-            className={`py-2 px-4 whitespace-nowrap flex items-center justify-center w-full mt-4 gap-2 font-semibold rounded-full bg-neutral-950 hover:bg-neutral-900`}
-            href={`/${product.businessName}/${product.category}`}
-          >
-            {profWord(product.category)}
-          </Link>
-        )}
-      </div>
-      <ProductsMapper
-        initialProducts={initialProducts}
-        businessName={businessName}
-        category={category}
-      />
+
+      {initialProducts.length > 0 && (
+        <>
+          {" "}
+          <div className="flex flex-col items-center gap-1.5">
+            {category && (
+              <Link
+                className={`py-2 px-4 whitespace-nowrap flex items-center justify-center w-full mt-4 gap-2 font-semibold rounded-full bg-neutral-950 hover:bg-neutral-900`}
+                href={`/${product.businessName}/${product.category}`}
+              >
+                {profWord(product.category)}
+              </Link>
+            )}
+          </div>
+          <ProductsMapper
+            initialProducts={initialProducts}
+            businessName={businessName}
+            category={category}
+          />
+        </>
+      )}
       <CustomerFooter />
       <BottomNavBar />
     </>
