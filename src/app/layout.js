@@ -10,6 +10,10 @@ export const metadata = {
     "Share Your Creativity with the world. A dedicated platform for local designers and business owners in Cameroon to display their products and connect with customers effortlessly.",
   manifest: "/manifest.json",
   icons: { apple: "/icons/icon-192.png" },
+  other: {
+    'google-site-verification': '3bFnoBNNsQTReOUTxREhjTXQK61IGGa93DZBrqLG6RA',
+  },
+
 };
 
 export default function RootLayout({ children }) {
