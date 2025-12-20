@@ -12,6 +12,7 @@ export const metadata = {
   icons: { apple: "/icons/icon-192.png" },
   other: {
     'google-site-verification': '3bFnoBNNsQTReOUTxREhjTXQK61IGGa93DZBrqLG6RA',
+'google-adsense-account':'ca-pub-4173165508132580'
   },
 
 };
